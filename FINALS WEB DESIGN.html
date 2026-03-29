@@ -1,0 +1,143 @@
+<html>
+<head>
+    <title>APARATO's WEBSITE</title>
+    <meta name="description" content="Simple responsive website project">
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header, footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav {
+            background: #555;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            padding: 10px;
+            display: inline-block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background: #777;
+        }
+
+        section {
+            padding: 20px;
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        
+        @media (max-width: 600px) {
+            nav a {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Website</h1>
+</header>
+
+<nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('services')">Services</a>
+    <a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<section id="home" class="active">
+    <h2>Welcome</h2>
+    <p id="greeting"></p>
+    <p>This is my homepage space.</p>
+
+    <button onclick="showMessage()">Click Me</button>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <p>We provide gaming services and digital design classes.</p>
+
+    <img src="https://i0.wp.com/newdigitalage.co/wp-content/uploads/2022/06/iStock-1334436084-jpg.webp?w=1254&ssl=1" alt="Service Image">
+</section>
+
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <form onsubmit="return validateForm()">
+        Name: <input type="text" id="name"><br><br>
+        Email: <input type="text" id="email"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="error" style="color:red;"></p>
+</section>
+
+<footer>
+    <p>© 2026 Aparato, Angelino </p>
+</footer>
+
+<script>
+    
+    function showPage(pageId) {
+        let sections = document.querySelectorAll("section");
+        sections.forEach(sec => sec.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+    }
+
+  
+    let greeting = document.getElementById("greeting");
+    let hour = new Date().getHours();
+    if (hour < 12) greeting.innerHTML = "Good Morning!";
+    else if (hour < 18) greeting.innerHTML = "Good Afternoon!";
+    else greeting.innerHTML = "Good Evening!";
+
+    
+    function showMessage() {
+        alert("Hello! You clicked the button.");
+    }
+
+    function validateForm() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let error = document.getElementById("error");
+
+        if (name === "" || email === "") {
+            error.innerHTML = "Please fill out all fields.";
+            return false;
+        }
+
+        if (!email.includes("@")) {
+            error.innerHTML = "Enter a valid email.";
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+</body>
+</html>
